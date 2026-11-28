@@ -1,5 +1,20 @@
 
 
+# Reflection
+
+# 1. To me, dropping missing values feels the most ambiguous because getting rid of rows means losing information
+# that could still be useful eventually. Before making that call on real data, I would want to know for sure that data isnt needed
+# and how important that information is.
+
+# 2. Yes, someone would udnerstand my comments because I explain the problems and how I fixed them. 
+
+# 3. The most surprising thing to me about the dataset was that although it was a dataset made for this assignment, it is a very real
+# possibility that actual datasets that businesses use have many errors like this one. I didnt expect to find negative values or unsually very high values.
+
+
+
+
+
 # Exercise 1
 from turtle import Shape
 
