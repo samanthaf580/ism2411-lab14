@@ -1,6 +1,8 @@
 
 
 # Exercise 1
+from turtle import Shape
+
 import pandas as pd
 
 df = pd.read_csv('data/messy_sales.csv')
@@ -33,3 +35,30 @@ df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False).astype(flo
 df["quantity_sold"] = df["quantity_sold"].astype(int)
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 print(df.dtypes)
+
+# Exercise 5
+print("Duplicate rows:", df.duplicated().sum())
+df = df.drop_duplicates()
+print("Shape after removing duplicates:", df.shape)
+
+# Exercise 6
+print(df.describe())
+
+# 1. the first suspicous value i noticed was the -3268.0 in the revenue column, which is not possible since revenue cannot be negative. 
+# A business solution would be that it is a retuen value/refund.
+# 
+# 2.  The second suspicious value is the unusually high max value of 59994.0. This could be caused by the incorrect quantity input of 9999 being multiplied
+# by the price, which causes this value to be high when compared with the median revenue. 
+
+df = df[df["quantity_sold"] != 9999]
+print("Shape after removing incorrect quantities:", df.shape)
+
+# this will remove the 9999 placeholders.
+
+
+# Exercise 7
+df.to_csv("data/cleaned_sales.csv", index=False)
+df_check = pd.read_csv("data/cleaned_sales.csv")
+print(df_check.info())
+df_check = pd.read_csv("data/cleaned_sales.csv", parse_dates=["order_date"])
+print(df_check.info())
